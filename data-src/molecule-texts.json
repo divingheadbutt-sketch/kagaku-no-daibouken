@@ -2,7 +2,7 @@
   "_note": "分子の二層説明（レビュー用サンプル5件）。分子データ本体（原子・結合・3D座標）はステップ5で molecules.json として作る。角度は NIST CCCBDB の実験値を丸めたもの（ステップ5で取り込みスクリプトと照合する）",
   "texts": {
     "water": {
-      "status": "draft",
+      "status": "reviewed",
       "name": "{水|みず}",
       "formula": "H2O",
       "shape": "{折|お}れ{線|せん}{形|けい}",
@@ -12,7 +12,7 @@
       "hazard": null
     },
     "carbon-dioxide": {
-      "status": "draft",
+      "status": "reviewed",
       "name": "{二酸化炭素|にさんかたんそ}",
       "formula": "CO2",
       "shape": "{直線|ちょくせん}{形|けい}",
@@ -22,7 +22,7 @@
       "hazard": null
     },
     "methane": {
-      "status": "draft",
+      "status": "reviewed",
       "name": "メタン",
       "formula": "CH4",
       "shape": "{正四面体|せいしめんたい}{形|けい}",
@@ -32,7 +32,7 @@
       "hazard": "{燃|も}えやすいガス。"
     },
     "ammonia": {
-      "status": "draft",
+      "status": "reviewed",
       "name": "アンモニア",
       "formula": "NH3",
       "shape": "{三角|さんかく}すい{形|けい}",
@@ -42,7 +42,7 @@
       "hazard": "{目|め}やのど、{鼻|はな}をいためる{気体|きたい}。{吸|す}いこんではいけない。"
     },
     "chlorine": {
-      "status": "draft",
+      "status": "reviewed",
       "name": "{塩素|えんそ}",
       "formula": "Cl2",
       "shape": "{直線|ちょくせん}{形|けい}",
