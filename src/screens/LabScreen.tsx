@@ -107,6 +107,10 @@ export function LabScreen() {
   const analysis = useMemo(() => analyze(mol), [mol]);
   const match = useMemo(() => (analysis.complete ? findInDex(mol) : undefined), [mol, analysis.complete]);
   const status = statusMessage(analysis);
+  // glow only while the status message is the one pointing at these bonds
+  const upgradable = new Set(
+    !refusal && status?.why ? analysis.upgradable.map((u) => `${u.a}-${u.b}`) : [],
+  );
 
   useEffect(() => {
     if (match && discover(match.id)) setJustFound(match.id);
@@ -386,6 +390,9 @@ export function LabScreen() {
             return (
               <g key={`${b.a}-${b.b}`} class="bond" onClick={() => onBondTap(b.a, b.b)}>
                 <line x1={p.x} y1={p.y} x2={q.x} y2={q.y} class="bond-hit" />
+                {upgradable.has(`${b.a}-${b.b}`) && (
+                  <line x1={p.x} y1={p.y} x2={q.x} y2={q.y} class="bond-glow" />
+                )}
                 {offs.map((o) => (
                   <line key={o} x1={p.x + nx * o} y1={p.y + ny * o} x2={q.x + nx * o} y2={q.y + ny * o} class="bond-line" />
                 ))}
@@ -507,6 +514,21 @@ export function LabScreen() {
               <p>
                 <Ruby text={status.text} />
               </p>
+              {status.why && (
+                <>
+                  <button class="why" aria-expanded={why} onClick={() => setWhy(!why)}>
+                    <Ruby text="なぜ？" />
+                    <span class="why-caret" aria-hidden="true">
+                      {why ? '▴' : '▾'}
+                    </span>
+                  </button>
+                  {why && (
+                    <p class="deep">
+                      <Ruby text={status.why} />
+                    </p>
+                  )}
+                </>
+              )}
             </div>
           ) : (
             <div class="msg msg-hint">

@@ -896,7 +896,8 @@ button.btn {
 
 .bench {
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  /* the message row has a fixed height so the board never jumps while a child is tapping */
+  grid-template-rows: auto minmax(0, 1fr) clamp(150px, 26vh, 210px);
   gap: 10px;
   min-height: 0;
 }
@@ -1003,12 +1004,34 @@ button.btn {
   stroke-linecap: round;
 }
 
+.bond-glow {
+  stroke: var(--peg);
+  stroke-width: 22;
+  stroke-linecap: round;
+  stroke-opacity: 0.55;
+  animation: bond-glow 1.4s ease-in-out infinite;
+}
+
+@keyframes bond-glow {
+  50% {
+    stroke-opacity: 0.2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bond-glow {
+    animation: none;
+  }
+}
+
 .bond:hover .bond-line {
   stroke: var(--ink);
 }
 
 .lab-message {
-  min-height: 92px;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 12px 18px;
   background: var(--tray);
   border-radius: 14px;

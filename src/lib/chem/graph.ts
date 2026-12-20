@@ -19,6 +19,8 @@ export interface Analysis {
   loners: string[];
   /** One connected piece, at least one bond, no free hands. */
   complete: boolean;
+  /** Bonds whose two atoms both still have a free hand: tapping them raises the bond order. */
+  upgradable: { a: number; b: number; order: number }[];
 }
 
 export function pieces(m: Molecule): number[][] {
@@ -58,6 +60,9 @@ export function analyze(m: Molecule): Analysis {
     totalFree: open.reduce((s, a) => s + a.free, 0),
     loners,
     complete: m.atoms.length >= 2 && m.bonds.length > 0 && p === 1 && open.length === 0,
+    upgradable: m.bonds
+      .filter((b) => b.order < 3 && freeHands(m, b.a) > 0 && freeHands(m, b.b) > 0)
+      .map((b) => ({ a: b.a, b: b.b, order: b.order })),
   };
 }
 

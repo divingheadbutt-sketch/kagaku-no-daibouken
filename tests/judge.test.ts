@@ -191,6 +191,34 @@ describe('board status', () => {
     expect(statusMessage(a)?.text).toContain('{水素|すいそ}があと1つ{要|い}るね');
   });
 
+  it('points at the bond to tap when both ends still have free hands (O-C-O on the way to CO2)', () => {
+    const oco = build(['O', 'C', 'O'], [
+      [1, 0],
+      [1, 2],
+    ]);
+    const a = analyze(oco);
+    expect(a.upgradable).toHaveLength(2);
+    expect(a.upgradable.every((u) => u.order === 1)).toBe(true);
+    const msg = statusMessage(a);
+    expect(msg?.text).toContain('{二重結合|にじゅうけつごう}');
+    expect(msg?.why).toBeTruthy();
+
+    const hcn = build(['H', 'C', 'N'], [
+      [0, 1],
+      [1, 2, 2],
+    ]);
+    expect(statusMessage(analyze(hcn))?.text).toContain('{三重結合|さんじゅうけつごう}');
+  });
+
+  it('does not suggest a double bond when one end is already full', () => {
+    const ch3 = build(['C', 'H', 'H', 'H'], [
+      [0, 1],
+      [0, 2],
+      [0, 3],
+    ]);
+    expect(analyze(ch3).upgradable).toHaveLength(0);
+  });
+
   it('is not complete with two separate pieces', () => {
     const twoWaters = build(['O', 'H', 'H', 'O', 'H', 'H'], [
       [0, 1],

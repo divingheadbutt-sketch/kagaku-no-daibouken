@@ -54,6 +54,30 @@ await page.getByRole('button', { name: /3D/ }).click();
 await page.waitForTimeout(800);
 await page.screenshot({ path: `${out}/lab-5-3d.png` });
 
+// carbon dioxide: O-C-O first, then the glowing bonds should lead to double bonds
+await page.getByRole('button', { name: 'とじる' }).click();
+await page.getByRole('button', { name: 'ぜんぶけす' }).click();
+await page.screenshot({ path: `${out}/lab-6-empty.png` });
+await page.getByRole('button', { name: '炭素をおく' }).click();
+await page.getByRole('button', { name: '酸素をおく' }).click();
+await page.getByRole('button', { name: '酸素をおく' }).click();
+await dragOnto(atoms.nth(1), atoms.nth(0));
+await dragOnto(atoms.nth(2), atoms.nth(0));
+await page.waitForTimeout(200);
+console.log('glowing bonds:', await page.locator('.bond-glow').count());
+await page.getByRole('button', { name: /なぜ/ }).click();
+await page.screenshot({ path: `${out}/lab-7-co2-hint.png` });
+const bonds = page.locator('.lab-screen .bond');
+// measure both bonds first: a changed bond moves to the end of the list
+const mids = [];
+for (let i = 0; i < 2; i++) mids.push(await centre(bonds.nth(i).locator('.bond-line').first()));
+for (const c of mids) {
+  await page.mouse.click(c.x, c.y);
+  await page.waitForTimeout(150);
+}
+await page.waitForTimeout(200);
+await page.screenshot({ path: `${out}/lab-8-co2-done.png` });
+
 await page.goto(`${base}#/dex`);
 await page.waitForTimeout(300);
 await page.screenshot({ path: `${out}/dex-1-grid.png` });
