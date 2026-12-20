@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "npm run data && tsc --noEmit && vite build",
     "preview": "vite preview",
-    "data": "node scripts/build-elements.mjs && node scripts/build-molecules.mjs",
+    "data": "node scripts/build-elements.mjs && node scripts/build-molecules.mjs && node scripts/build-quests.mjs",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },

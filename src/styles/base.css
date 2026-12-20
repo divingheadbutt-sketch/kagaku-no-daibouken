@@ -120,13 +120,6 @@ rt {
   text-decoration: none;
 }
 
-.placeholder {
-  max-width: 34rem;
-  margin: 10vh auto;
-  line-height: 2.1;
-  font-size: 1.1rem;
-}
-
 /* ---------- periodic table ---------- */
 
 .ptable-screen {
@@ -1288,4 +1281,291 @@ button.btn {
   font-weight: 600;
   font-size: 2.2rem;
   margin: 0 0 16px;
+}
+
+/* ---------- quests ---------- */
+
+.quest-screen {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  gap: 14px;
+  max-width: 1240px;
+  margin: 0 auto;
+  height: calc(100vh - var(--tabbar-h) - 32px);
+  height: calc(100dvh - var(--tabbar-h) - 32px);
+}
+
+.quest-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* the badge shelf: five kit balls on a pegboard strip */
+.badge-shelf {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin: 0;
+  padding: 8px 10px 6px;
+  list-style: none;
+  background: var(--bench-deep);
+  border-radius: 14px;
+}
+
+.badge-slot {
+  display: grid;
+  grid-template-columns: auto auto;
+  grid-template-rows: auto auto;
+  justify-content: center;
+  align-items: center;
+  column-gap: 10px;
+  text-align: center;
+}
+
+.badge-slot .medal {
+  grid-row: span 2;
+}
+
+.badge-name {
+  align-self: end;
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1.9;
+}
+
+.badge-slot[data-earned='false'] .badge-name {
+  color: var(--ink-soft);
+}
+
+.badge-progress {
+  align-self: start;
+  justify-self: start;
+  font-family: var(--font-sym);
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+.medal[data-earned='true'] {
+  filter: drop-shadow(0 3px 0 rgba(27, 37, 49, 0.25));
+}
+
+.quest-body {
+  display: grid;
+  grid-template-columns: minmax(300px, 0.9fr) 1.1fr;
+  gap: 16px;
+  min-height: 0;
+}
+
+.quest-list {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 6px 10px 10px;
+  background: var(--tray);
+  border-radius: 14px;
+}
+
+.quest-group-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 4px;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+.quest-group ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.quest-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 4px 10px;
+  border-radius: var(--radius);
+  color: var(--ink);
+  text-decoration: none;
+  line-height: 1.9;
+}
+
+.quest-row:hover {
+  background: var(--bench);
+}
+
+.quest-row[aria-current='true'] {
+  background: var(--bench);
+  box-shadow: inset 4px 0 0 var(--peg);
+}
+
+/* an empty peg hole until done, an amber peg once done */
+.quest-check {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 3px solid var(--bench-deep);
+  background: var(--bench);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.quest-row[data-done='true'] .quest-check {
+  border-color: var(--peg);
+  background: var(--peg);
+}
+
+.quest-detail {
+  overflow-y: auto;
+  padding: 18px 24px 24px;
+  background: var(--tray);
+  border-radius: 14px;
+  line-height: 2;
+}
+
+.quest-eyebrow {
+  margin: 0;
+  color: var(--ink-soft);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.quest-title {
+  margin: 2px 0 8px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.55rem;
+  line-height: 1.8;
+}
+
+.quest-done {
+  display: inline-block;
+  margin: 0 0 8px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--peg);
+  font-weight: 700;
+}
+
+.quest-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin: 6px 0 14px;
+}
+
+.quest-actions .btn {
+  min-height: 48px;
+}
+
+.hint-list {
+  margin: 0 0 14px;
+  padding: 10px 16px 10px 2.4em;
+  background: var(--bench);
+  border-radius: var(--radius);
+}
+
+.hint-list li + li {
+  margin-top: 4px;
+}
+
+.hint-list li::marker {
+  font-family: var(--font-sym);
+  font-weight: 700;
+}
+
+.learned {
+  padding: 10px 16px;
+  border-left: 5px solid var(--peg);
+  background: #fdf6e6;
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.learned h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.learned p {
+  margin: 0;
+}
+
+.quest-note {
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+@media (max-width: 760px) {
+  .quest-screen {
+    height: auto;
+  }
+  .badge-shelf {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .quest-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- quest toast ---------- */
+
+.toast-layer {
+  position: fixed;
+  top: 14px;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: min(560px, calc(100vw - 32px));
+  padding: 10px 24px 10px 14px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(27, 37, 49, 0.3);
+  animation: toast-in 0.35s ease-out;
+}
+
+.toast-text {
+  display: grid;
+  line-height: 1.8;
+}
+
+.toast-eyebrow {
+  color: var(--peg);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.toast-title {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.toast-more {
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+@keyframes toast-in {
+  from {
+    transform: translateY(-24px);
+    opacity: 0;
+  }
 }

@@ -22,7 +22,7 @@ import {
   setBond,
   type Molecule,
 } from '../lib/chem/molecule';
-import { discover, getSave, saveCustom, useSave } from '../lib/store';
+import { discover, getSave, markSeen, saveCustom, useSave } from '../lib/store';
 
 const elements = raw as Element[];
 const el = (s: string) => elements.find((e) => e.symbol === s)!;
@@ -155,13 +155,14 @@ export function LabScreen() {
     return id;
   };
 
-  const nearest = (id: number, p: Pos) => {
+  /** Closest atom within reach that is not already bonded to this one (so a chain can close into a ring). */
+  const nearest = (id: number, p: Pos, m: Molecule = live.current.mol) => {
     const me = p[id];
     let best: number | null = null;
     let bestD = SNAP;
     for (const [k, q] of Object.entries(p)) {
       const other = Number(k);
-      if (other === id) continue;
+      if (other === id || findBond(m, id, other)) continue;
       const d = Math.hypot(q.x - me.x, q.y - me.y);
       if (d < bestD) (bestD = d), (best = other);
     }
@@ -205,8 +206,8 @@ export function LabScreen() {
       const other = b.a === d.id ? b.b : b.a;
       if (Math.hypot(p[other].x - p[d.id].x, p[other].y - p[d.id].y) > BREAK) m = removeBond(m, d.id, other);
     }
-    const near = nearest(d.id, p);
-    if (near !== null && !findBond(m, d.id, near)) {
+    const near = nearest(d.id, p, m);
+    if (near !== null) {
       const v = proposeBond(m, d.id, near, 1);
       const a = p[d.id];
       const c = p[near];
@@ -217,6 +218,7 @@ export function LabScreen() {
         say(null);
       } else {
         p = { ...p, [d.id]: openSpotAround(p, d.id, c, angle, BOND + 50) };
+        markSeen('refusals', v.refusal.kind);
         say(refusalMessage(v.refusal));
       }
     }
@@ -290,7 +292,10 @@ export function LabScreen() {
     if ('order' in r) {
       changed(setBond(mol, a, b, r.order));
       say(null);
-    } else say(refusalMessage(r.refusal));
+    } else {
+      markSeen('refusals', r.refusal.kind);
+      say(refusalMessage(r.refusal));
+    }
   };
 
   const deleteSelected = () => {
@@ -478,7 +483,10 @@ export function LabScreen() {
                   </p>
                 )}
                 <div class="done-actions">
-                  <button class="btn" onClick={() => setShow3d(true)}>
+                  <button class="btn" onClick={() => {
+                    setShow3d(true);
+                    markSeen('actions', 'view-3d');
+                  }}>
                     <Ruby text="3Dで{見|み}る" />
                   </button>
                   <a class="btn btn-ghost" href={`#/dex/${match.id}`}>
@@ -496,13 +504,19 @@ export function LabScreen() {
                   <Ruby text="{手|て}の{数|かず}はぴったり{合|あ}っている。{本当|ほんとう}にある{分子|ぶんし}かどうかは、まだわからないよ。" />
                 </p>
                 <div class="done-actions">
-                  <button class="btn" onClick={() => setShow3d(true)}>
+                  <button class="btn" onClick={() => {
+                    setShow3d(true);
+                    markSeen('actions', 'view-3d');
+                  }}>
                     <Ruby text="3Dで{見|み}る" />
                   </button>
                   <button
                     class="btn btn-ghost"
                     disabled={alreadySaved}
-                    onClick={() => saveCustom({ formula: hillFormula(mol), atoms: mol.atoms, bonds: mol.bonds })}
+                    onClick={() => {
+                      saveCustom({ formula: hillFormula(mol), atoms: mol.atoms, bonds: mol.bonds });
+                      markSeen('actions', 'save-custom');
+                    }}
                   >
                     <Ruby text={alreadySaved ? '{保存|ほぞん}ずみ' : '{保存|ほぞん}する'} />
                   </button>

@@ -1,10 +1,10 @@
-import { useMemo, useState } from 'preact/hooks';
+import { useEffect, useMemo, useState } from 'preact/hooks';
 import { MoleculeThumb } from '../components/MoleculeThumb';
 import { MoleculeViewer } from '../components/MoleculeViewer';
 import { Ruby } from '../components/Ruby';
 import { dex, NOT_BUILDABLE_TEXT, prettyFormula, type DexMolecule } from '../lib/chem/dex';
 import { embed3d } from '../lib/chem/embed';
-import { removeCustom, useSave, type CustomMolecule } from '../lib/store';
+import { markSeen, removeCustom, useSave, type CustomMolecule } from '../lib/store';
 
 const isOpen = (m: DexMolecule, found: Record<string, string>) => !m.buildable || Boolean(found[m.id]);
 
@@ -96,6 +96,9 @@ function CustomCard({ c }: { c: CustomMolecule }) {
 function DexDetail({ m, found }: { m: DexMolecule; found: boolean }) {
   const [deep, setDeep] = useState(false);
   const close = () => (location.hash = '#/dex');
+  useEffect(() => {
+    if (found) markSeen('actions', 'view-3d');
+  }, [found, m.id]);
   return (
     <div class="sheet-layer">
       <div class="scrim" onClick={close} />

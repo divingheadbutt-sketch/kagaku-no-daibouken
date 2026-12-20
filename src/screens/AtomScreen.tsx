@@ -1,4 +1,6 @@
+import { useEffect } from 'preact/hooks';
 import raw from '../data/elements.json';
+import { markSeen } from '../lib/store';
 import type { Element } from '../data/types';
 import { CATEGORIES } from '../data/categories';
 import { hands, ionTendency, neutrons, outerShell } from '../lib/chem/atom';
@@ -58,6 +60,7 @@ export function AtomScreen({ z }: { z: number }) {
   const o = outerShell(e);
   const hl = handsLine(e);
   const nN = neutrons(e);
+  useEffect(() => markSeen('atoms', e.z), [e.z]);
 
   return (
     <section class="atom-screen">

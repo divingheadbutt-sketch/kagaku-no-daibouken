@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'preact/hooks';
+import { useEffect, useMemo, useState } from 'preact/hooks';
+import { markSeen } from '../lib/store';
 import raw from '../data/elements.json';
 import type { Category, Element } from '../data/types';
 import { CATEGORIES, METAL_COLOR, NONMETAL_COLOR } from '../data/categories';
@@ -32,6 +33,12 @@ export function PeriodicTable() {
   const [focus, setFocus] = useState<Category | null>(null);
   const [openZ, setOpenZ] = useState<number | null>(null);
   const edges = useMemo(boundaryEdges, []);
+  useEffect(() => {
+    if (openZ) markSeen('elements', openZ);
+  }, [openZ]);
+  useEffect(() => {
+    if (mode === 'metal') markSeen('actions', 'table-metal');
+  }, [mode]);
 
   const tileColor = (e: Element) =>
     mode === 'metal' ? (e.isMetal ? METAL_COLOR : NONMETAL_COLOR) : CATEGORIES[e.category].color;

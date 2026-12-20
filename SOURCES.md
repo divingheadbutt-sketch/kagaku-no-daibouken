@@ -14,7 +14,7 @@
 
 ## 説明文（二層説明）
 
-`data-src/element-texts.json`、`data-src/molecule-texts.json`。Claude Code が書いた文章で、`status: draft` は村田さんの確認待ち。確認がすむと `reviewed` にする。
+`data-src/element-texts.json`、`data-src/molecule-texts.json`、`data-src/quests.json`（クエストのヒントと「わかったこと」）。Claude Code が書いた文章で、`status: draft` は村田さんの確認待ち。確認がすむと `reviewed` にする。
 
 ## 分子（`src/data/molecules.json`）
 

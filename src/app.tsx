@@ -4,7 +4,8 @@ import { PeriodicTable } from './screens/PeriodicTable';
 import { AtomScreen } from './screens/AtomScreen';
 import { LabScreen } from './screens/LabScreen';
 import { DexScreen } from './screens/DexScreen';
-import { Placeholder } from './screens/Placeholder';
+import { QuestScreen } from './screens/QuestScreen';
+import { QuestToast } from './components/QuestToast';
 
 type ScreenId = 'table' | 'atom' | 'lab' | 'dex' | 'quest';
 
@@ -13,7 +14,7 @@ const SCREENS: { id: ScreenId; label: string; ready: boolean }[] = [
   { id: 'atom', label: '{原子|げんし}のしくみ', ready: true },
   { id: 'lab', label: '{組|く}み{立|た}てラボ', ready: true },
   { id: 'dex', label: '{分子|ぶんし}ずかん', ready: true },
-  { id: 'quest', label: 'クエスト', ready: false },
+  { id: 'quest', label: 'クエスト', ready: true },
 ];
 
 interface Route {
@@ -38,8 +39,6 @@ export function App() {
     return () => removeEventListener('hashchange', onHash);
   }, []);
 
-  const current = SCREENS.find((s) => s.id === screen)!;
-
   return (
     <div class="shell">
       <main class="screen">
@@ -54,9 +53,10 @@ export function App() {
         ) : screen === 'lab' ? null : screen === 'dex' ? (
           <DexScreen openId={route.param} />
         ) : (
-          <Placeholder title={current.label} />
+          <QuestScreen openId={route.param} />
         )}
       </main>
+      <QuestToast />
       <nav class="tabbar" aria-label="画面">
         {SCREENS.map((s) => (
           <a
