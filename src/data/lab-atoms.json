@@ -1,0 +1,26 @@
+{
+  "_note": "組み立てラボで使える原子。kind: covalent=手（原子価）でつながる非金属 / noble=貴ガス（手0本） / metal=金属（分子の組み立てには使えない。イオン結合・金属結合の説明を出す）。valence は中学・高校教科書の代表値（8−価電子数、Hは2−1）。tests/lab-atoms.test.ts で電子配置と照合する。expanded は高校で習う「手を増やせる」場合の値（第1段階では使わず、メッセージだけ出す）",
+  "atoms": [
+    { "symbol": "H", "kind": "covalent", "valence": 1 },
+    { "symbol": "C", "kind": "covalent", "valence": 4 },
+    { "symbol": "N", "kind": "covalent", "valence": 3 },
+    { "symbol": "O", "kind": "covalent", "valence": 2 },
+    { "symbol": "F", "kind": "covalent", "valence": 1 },
+    { "symbol": "Si", "kind": "covalent", "valence": 4 },
+    { "symbol": "P", "kind": "covalent", "valence": 3, "expanded": [5] },
+    { "symbol": "S", "kind": "covalent", "valence": 2, "expanded": [4, 6] },
+    { "symbol": "Cl", "kind": "covalent", "valence": 1 },
+    { "symbol": "Br", "kind": "covalent", "valence": 1 },
+    { "symbol": "I", "kind": "covalent", "valence": 1 },
+    { "symbol": "He", "kind": "noble", "valence": 0 },
+    { "symbol": "Ne", "kind": "noble", "valence": 0 },
+    { "symbol": "Ar", "kind": "noble", "valence": 0 },
+    { "symbol": "Na", "kind": "metal", "valence": 0 },
+    { "symbol": "K", "kind": "metal", "valence": 0 },
+    { "symbol": "Mg", "kind": "metal", "valence": 0 },
+    { "symbol": "Ca", "kind": "metal", "valence": 0 },
+    { "symbol": "Al", "kind": "metal", "valence": 0 },
+    { "symbol": "Fe", "kind": "metal", "valence": 0 },
+    { "symbol": "Cu", "kind": "metal", "valence": 0 }
+  ]
+}
