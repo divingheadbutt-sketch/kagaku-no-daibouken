@@ -28,6 +28,12 @@ for (const v of views) {
   await page.getByRole('button', { name: /なぜ/ }).click();
   await page.waitForTimeout(300);
   await page.screenshot({ path: `${out}/${v.name}-sodium.png` });
+
+  for (const z of [8, 11, 20, 10]) {
+    await page.goto(`${base}#/atom/${z}`);
+    await page.waitForTimeout(300);
+    await page.screenshot({ path: `${out}/${v.name}-atom-${z}.png` });
+  }
 }
 await browser.close();
 console.log('done');

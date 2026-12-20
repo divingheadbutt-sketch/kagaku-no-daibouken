@@ -20,7 +20,7 @@
 
 1. 土台とデータ形式 ✅
 2. 元素データ＋周期表探検 ✅（説明文は5元素のみ・レビュー待ち）
-3. 原子の構造
+3. 原子の構造 ✅（1〜20番。`src/screens/AtomScreen.tsx`、`src/lib/chem/atom.ts`）
 4. 判定エンジン＋自動テスト ✅（`src/lib/chem/`、tests/judge.test.ts）
 5. 組み立てラボ（2D）＋3D鑑賞＋分子図鑑
 6. お題クエスト＋バッジ
@@ -34,3 +34,9 @@
 - 見た目確認: `npx vite build && npx vite preview --port 4173` → `node scripts/shots.mjs`（`screenshots/` に iPad・PC の画像）。
 - デザイン: 実験台の色の背景＋分子模型キットの意匠。フォントは Dela Gothic One（見出し・大きな元素記号）/ BIZ UDPGothic（本文）/ Lexend（記号・数字）。
 - `Ruby` コンポーネントは必ず1つの span で包む（flex/grid の親で文字がばらけるため）。
+
+## 公開
+
+- GitHub: `divingheadbutt-sketch/kagaku-no-daibouken`（公開リポジトリ）。main に push すると `.github/workflows/deploy.yml` がテスト→ビルド→GitHub Pages に公開する。
+- URL: https://divingheadbutt-sketch.github.io/kagaku-no-daibouken/
+- 公開リポジトリなので、このリポジトリのコミットのメールは GitHub の noreply アドレス（リポジトリ内 git config）。個人のメールアドレスに戻さないこと。

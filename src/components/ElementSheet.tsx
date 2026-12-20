@@ -98,6 +98,12 @@ export function ElementSheet({ element: e, onClose, onStep }: Props) {
           </div>
         </dl>
 
+        {e.z <= 20 && (
+          <a class="btn btn-small" href={`#/atom/${e.z}`}>
+            <Ruby text="{原子|げんし}のしくみを{見|み}る →" />
+          </a>
+        )}
+
         {t ? (
           <div class="story">
             {t.hazard && (

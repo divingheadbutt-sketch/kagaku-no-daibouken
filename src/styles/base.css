@@ -560,3 +560,267 @@ rt {
     overflow-x: auto;
   }
 }
+
+.btn-small {
+  display: inline-block;
+  margin: 0 0 14px;
+  padding: 6px 18px;
+  font-size: 0.95rem;
+  line-height: 2;
+}
+
+/* ---------- atom screen ---------- */
+
+.atom-screen {
+  display: grid;
+  grid-template-columns: minmax(380px, 440px) 1fr;
+  gap: 24px;
+  max-width: 1240px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+.atom-left {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mini-table {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 4px;
+  padding: 10px;
+  background: var(--tray);
+  border-radius: 14px;
+}
+
+.mini-tile {
+  position: relative;
+  aspect-ratio: 1;
+  min-height: 44px;
+  border-radius: 6px;
+  background: var(--tile);
+  color: var(--ink);
+  text-decoration: none;
+  display: grid;
+  place-items: center;
+}
+
+.mini-tile[aria-current='true'] {
+  outline: 3px solid var(--ink);
+  outline-offset: 1px;
+}
+
+.mini-z {
+  position: absolute;
+  top: 2px;
+  left: 4px;
+  font-family: var(--font-sym);
+  font-size: 0.55rem;
+  opacity: 0.7;
+}
+
+.mini-sym {
+  font-family: var(--font-sym);
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.chain {
+  padding: 14px 20px 16px;
+  background: var(--tray);
+  border-radius: 14px;
+  line-height: 2;
+}
+
+.atom-name {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.7rem;
+}
+
+.atom-sym {
+  font-family: var(--font-sym);
+  font-weight: 600;
+  font-size: 1.2rem;
+  color: var(--ink-soft);
+}
+
+.counts {
+  display: flex;
+  gap: 18px;
+  margin: 0 0 6px;
+  padding: 0;
+  list-style: none;
+}
+
+.counts li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.counts b {
+  font-family: var(--font-sym);
+  font-size: 1.2rem;
+}
+
+.dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.dot.proton {
+  background: #e2574c;
+}
+.dot.neutron {
+  background: #9aa7b3;
+}
+.dot.electron {
+  background: var(--ink);
+}
+.dot.electron-outer {
+  background: var(--peg);
+}
+
+/* the chain is a real sequence (electrons → hands → ions), so it is numbered with arrows */
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  position: relative;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--bench);
+}
+
+.steps li + li {
+  margin-top: 26px;
+}
+
+.steps li + li::before {
+  content: '↓';
+  position: absolute;
+  top: -27px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-sym);
+  color: var(--ink-soft);
+  line-height: 26px;
+}
+
+.step-value {
+  display: block;
+  font-size: 1.25rem;
+}
+
+.step-hands {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.note {
+  margin: 10px 0 0;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  line-height: 1.9;
+}
+
+.atom-right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  position: sticky;
+  top: 0;
+}
+
+.bohr {
+  width: min(100%, calc(100vh - var(--tabbar-h) - 90px));
+  height: auto;
+}
+
+.legend-note.small {
+  font-size: 0.85rem;
+  font-weight: 400;
+  gap: 6px 10px;
+}
+
+.shell {
+  fill: none;
+  stroke: #9fb0bd;
+  stroke-width: 1.5;
+  stroke-dasharray: 3 5;
+}
+
+.shell-outer {
+  stroke: var(--peg);
+  stroke-width: 2.5;
+  stroke-dasharray: none;
+}
+
+.shell-name {
+  font-family: var(--font-sym);
+  font-size: 15px;
+  fill: var(--ink-soft);
+}
+
+.proton {
+  fill: #e2574c;
+}
+.neutron {
+  fill: #9aa7b3;
+}
+
+.electron {
+  fill: var(--ink);
+}
+
+.electron-outer {
+  fill: var(--peg);
+  stroke: #fff;
+  stroke-width: 2;
+}
+
+.electrons {
+  transform-origin: 0 0;
+  animation: orbit 60s linear infinite;
+}
+.orbit-1 {
+  animation-duration: 80s;
+}
+.orbit-2 {
+  animation-duration: 100s;
+}
+.orbit-3 {
+  animation-duration: 120s;
+}
+
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 900px) {
+  .atom-screen {
+    grid-template-columns: 1fr;
+  }
+  .atom-right {
+    position: static;
+    order: -1;
+  }
+}

@@ -11,6 +11,7 @@ const read = (p) => JSON.parse(readFileSync(join(root, p), 'utf8'));
 const pubchem = read('data-src/pubchem-periodictable.json');
 const ja = read('data-src/ja-names.json').names;
 const texts = read('data-src/element-texts.json').texts;
+const isotopes = read('data-src/isotopes.json').mostAbundantMass;
 
 const cols = pubchem.Table.Columns.Column;
 const rows = pubchem.Table.Row.map((r) => Object.fromEntries(cols.map((c, i) => [c, r.Cell[i]])));
@@ -92,6 +93,7 @@ const elements = rows.map((r) => {
     cpk: r.CPKHexColor ? `#${r.CPKHexColor}` : null,
     electronConfig: r.ElectronConfiguration,
     shells: sh,
+    massNumber: isotopes[String(z)] ?? null,
     electronegativity: num(r.Electronegativity),
     state: STATE[r.StandardState] ?? null,
     meltingK: num(r.MeltingPoint),

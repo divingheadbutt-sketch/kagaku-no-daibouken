@@ -44,6 +44,8 @@ export interface Element {
   electronConfig: string;
   /** Electrons per shell: index 0 = K, 1 = L, 2 = M ... */
   shells: number[];
+  /** Mass number of the most abundant natural isotope (Z 1-20 only). neutrons = massNumber - z */
+  massNumber: number | null;
   electronegativity: number | null;
   state: 'gas' | 'liquid' | 'solid' | null;
   meltingK: number | null;

@@ -17,6 +17,7 @@
   "shells": [
    1
   ],
+  "massNumber": 1,
   "electronegativity": 2.2,
   "state": "gas",
   "meltingK": 13.81,
@@ -48,6 +49,7 @@
   "shells": [
    2
   ],
+  "massNumber": 4,
   "electronegativity": null,
   "state": "gas",
   "meltingK": 0.95,
@@ -80,6 +82,7 @@
    2,
    1
   ],
+  "massNumber": 7,
   "electronegativity": 0.98,
   "state": "solid",
   "meltingK": 453.65,
@@ -106,6 +109,7 @@
    2,
    2
   ],
+  "massNumber": 9,
   "electronegativity": 1.57,
   "state": "solid",
   "meltingK": 1560,
@@ -132,6 +136,7 @@
    2,
    3
   ],
+  "massNumber": 11,
   "electronegativity": 2.04,
   "state": "solid",
   "meltingK": 2348,
@@ -158,6 +163,7 @@
    2,
    4
   ],
+  "massNumber": 12,
   "electronegativity": 2.55,
   "state": "solid",
   "meltingK": 3823,
@@ -190,6 +196,7 @@
    2,
    5
   ],
+  "massNumber": 14,
   "electronegativity": 3.04,
   "state": "gas",
   "meltingK": 63.15,
@@ -216,6 +223,7 @@
    2,
    6
   ],
+  "massNumber": 16,
   "electronegativity": 3.44,
   "state": "gas",
   "meltingK": 54.36,
@@ -248,6 +256,7 @@
    2,
    7
   ],
+  "massNumber": 19,
   "electronegativity": 3.98,
   "state": "gas",
   "meltingK": 53.53,
@@ -274,6 +283,7 @@
    2,
    8
   ],
+  "massNumber": 20,
   "electronegativity": null,
   "state": "gas",
   "meltingK": 24.56,
@@ -301,6 +311,7 @@
    8,
    1
   ],
+  "massNumber": 23,
   "electronegativity": 0.93,
   "state": "solid",
   "meltingK": 370.95,
@@ -334,6 +345,7 @@
    8,
    2
   ],
+  "massNumber": 24,
   "electronegativity": 1.31,
   "state": "solid",
   "meltingK": 923,
@@ -361,6 +373,7 @@
    8,
    3
   ],
+  "massNumber": 27,
   "electronegativity": 1.61,
   "state": "solid",
   "meltingK": 933.437,
@@ -388,6 +401,7 @@
    8,
    4
   ],
+  "massNumber": 28,
   "electronegativity": 1.9,
   "state": "solid",
   "meltingK": 1687,
@@ -415,6 +429,7 @@
    8,
    5
   ],
+  "massNumber": 31,
   "electronegativity": 2.19,
   "state": "solid",
   "meltingK": 317.3,
@@ -442,6 +457,7 @@
    8,
    6
   ],
+  "massNumber": 32,
   "electronegativity": 2.58,
   "state": "solid",
   "meltingK": 388.36,
@@ -469,6 +485,7 @@
    8,
    7
   ],
+  "massNumber": 35,
   "electronegativity": 3.16,
   "state": "gas",
   "meltingK": 171.65,
@@ -496,6 +513,7 @@
    8,
    8
   ],
+  "massNumber": 40,
   "electronegativity": null,
   "state": "gas",
   "meltingK": 83.8,
@@ -524,6 +542,7 @@
    8,
    1
   ],
+  "massNumber": 39,
   "electronegativity": 0.82,
   "state": "solid",
   "meltingK": 336.53,
@@ -552,6 +571,7 @@
    8,
    2
   ],
+  "massNumber": 40,
   "electronegativity": 1,
   "state": "solid",
   "meltingK": 1115,
@@ -580,6 +600,7 @@
    9,
    2
   ],
+  "massNumber": null,
   "electronegativity": 1.36,
   "state": "solid",
   "meltingK": 1814,
@@ -608,6 +629,7 @@
    10,
    2
   ],
+  "massNumber": null,
   "electronegativity": 1.54,
   "state": "solid",
   "meltingK": 1941,
@@ -636,6 +658,7 @@
    11,
    2
   ],
+  "massNumber": null,
   "electronegativity": 1.63,
   "state": "solid",
   "meltingK": 2183,
@@ -664,6 +687,7 @@
    13,
    1
   ],
+  "massNumber": null,
   "electronegativity": 1.66,
   "state": "solid",
   "meltingK": 2180,
@@ -692,6 +716,7 @@
    13,
    2
   ],
+  "massNumber": null,
   "electronegativity": 1.55,
   "state": "solid",
   "meltingK": 1519,
@@ -720,6 +745,7 @@
    14,
    2
   ],
+  "massNumber": null,
   "electronegativity": 1.83,
   "state": "solid",
   "meltingK": 1811,
@@ -748,6 +774,7 @@
    15,
    2
   ],
+  "massNumber": null,
   "electronegativity": 1.88,
   "state": "solid",
   "meltingK": 1768,
@@ -776,6 +803,7 @@
    16,
    2
   ],
+  "massNumber": null,
   "electronegativity": 1.91,
   "state": "solid",
   "meltingK": 1728,
@@ -804,6 +832,7 @@
    18,
    1
   ],
+  "massNumber": null,
   "electronegativity": 1.9,
   "state": "solid",
   "meltingK": 1357.77,
@@ -832,6 +861,7 @@
    18,
    2
   ],
+  "massNumber": null,
   "electronegativity": 1.65,
   "state": "solid",
   "meltingK": 692.68,
@@ -860,6 +890,7 @@
    18,
    3
   ],
+  "massNumber": null,
   "electronegativity": 1.81,
   "state": "solid",
   "meltingK": 302.91,
@@ -888,6 +919,7 @@
    18,
    4
   ],
+  "massNumber": null,
   "electronegativity": 2.01,
   "state": "solid",
   "meltingK": 1211.4,
@@ -916,6 +948,7 @@
    18,
    5
   ],
+  "massNumber": null,
   "electronegativity": 2.18,
   "state": "solid",
   "meltingK": 1090,
@@ -944,6 +977,7 @@
    18,
    6
   ],
+  "massNumber": null,
   "electronegativity": 2.55,
   "state": "solid",
   "meltingK": 493.65,
@@ -972,6 +1006,7 @@
    18,
    7
   ],
+  "massNumber": null,
   "electronegativity": 2.96,
   "state": "liquid",
   "meltingK": 265.95,
@@ -1000,6 +1035,7 @@
    18,
    8
   ],
+  "massNumber": null,
   "electronegativity": 3,
   "state": "gas",
   "meltingK": 115.79,
@@ -1029,6 +1065,7 @@
    8,
    1
   ],
+  "massNumber": null,
   "electronegativity": 0.82,
   "state": "solid",
   "meltingK": 312.46,
@@ -1058,6 +1095,7 @@
    8,
    2
   ],
+  "massNumber": null,
   "electronegativity": 0.95,
   "state": "solid",
   "meltingK": 1050,
@@ -1087,6 +1125,7 @@
    9,
    2
   ],
+  "massNumber": null,
   "electronegativity": 1.22,
   "state": "solid",
   "meltingK": 1795,
@@ -1116,6 +1155,7 @@
    10,
    2
   ],
+  "massNumber": null,
   "electronegativity": 1.33,
   "state": "solid",
   "meltingK": 2128,
@@ -1145,6 +1185,7 @@
    12,
    1
   ],
+  "massNumber": null,
   "electronegativity": 1.6,
   "state": "solid",
   "meltingK": 2750,
@@ -1174,6 +1215,7 @@
    13,
    1
   ],
+  "massNumber": null,
   "electronegativity": 2.16,
   "state": "solid",
   "meltingK": 2896,
@@ -1203,6 +1245,7 @@
    13,
    2
   ],
+  "massNumber": null,
   "electronegativity": 1.9,
   "state": "solid",
   "meltingK": 2430,
@@ -1232,6 +1275,7 @@
    15,
    1
   ],
+  "massNumber": null,
   "electronegativity": 2.2,
   "state": "solid",
   "meltingK": 2607,
@@ -1261,6 +1305,7 @@
    16,
    1
   ],
+  "massNumber": null,
   "electronegativity": 2.28,
   "state": "solid",
   "meltingK": 2237,
@@ -1289,6 +1334,7 @@
    18,
    18
   ],
+  "massNumber": null,
   "electronegativity": 2.2,
   "state": "solid",
   "meltingK": 1828.05,
@@ -1318,6 +1364,7 @@
    18,
    1
   ],
+  "massNumber": null,
   "electronegativity": 1.93,
   "state": "solid",
   "meltingK": 1234.93,
@@ -1347,6 +1394,7 @@
    18,
    2
   ],
+  "massNumber": null,
   "electronegativity": 1.69,
   "state": "solid",
   "meltingK": 594.22,
@@ -1376,6 +1424,7 @@
    18,
    3
   ],
+  "massNumber": null,
   "electronegativity": 1.78,
   "state": "solid",
   "meltingK": 429.75,
@@ -1405,6 +1454,7 @@
    18,
    4
   ],
+  "massNumber": null,
   "electronegativity": 1.96,
   "state": "solid",
   "meltingK": 505.08,
@@ -1434,6 +1484,7 @@
    18,
    5
   ],
+  "massNumber": null,
   "electronegativity": 2.05,
   "state": "solid",
   "meltingK": 903.78,
@@ -1463,6 +1514,7 @@
    18,
    6
   ],
+  "massNumber": null,
   "electronegativity": 2.1,
   "state": "solid",
   "meltingK": 722.66,
@@ -1492,6 +1544,7 @@
    18,
    7
   ],
+  "massNumber": null,
   "electronegativity": 2.66,
   "state": "solid",
   "meltingK": 386.85,
@@ -1521,6 +1574,7 @@
    18,
    8
   ],
+  "massNumber": null,
   "electronegativity": 2.6,
   "state": "gas",
   "meltingK": 161.36,
@@ -1551,6 +1605,7 @@
    8,
    1
   ],
+  "massNumber": null,
   "electronegativity": 0.79,
   "state": "solid",
   "meltingK": 301.59,
@@ -1581,6 +1636,7 @@
    8,
    2
   ],
+  "massNumber": null,
   "electronegativity": 0.89,
   "state": "solid",
   "meltingK": 1000,
@@ -1611,6 +1667,7 @@
    9,
    2
   ],
+  "massNumber": null,
   "electronegativity": 1.1,
   "state": "solid",
   "meltingK": 1191,
@@ -1641,6 +1698,7 @@
    9,
    2
   ],
+  "massNumber": null,
   "electronegativity": 1.12,
   "state": "solid",
   "meltingK": 1071,
@@ -1671,6 +1729,7 @@
    8,
    2
   ],
+  "massNumber": null,
   "electronegativity": 1.13,
   "state": "solid",
   "meltingK": 1204,
@@ -1701,6 +1760,7 @@
    8,
    2
   ],
+  "massNumber": null,
   "electronegativity": 1.14,
   "state": "solid",
   "meltingK": 1294,
@@ -1731,6 +1791,7 @@
    8,
    2
   ],
+  "massNumber": null,
   "electronegativity": null,
   "state": "solid",
   "meltingK": 1315,
@@ -1761,6 +1822,7 @@
    8,
    2
   ],
+  "massNumber": null,
   "electronegativity": 1.17,
   "state": "solid",
   "meltingK": 1347,
@@ -1791,6 +1853,7 @@
    8,
    2
   ],
+  "massNumber": null,
   "electronegativity": null,
   "state": "solid",
   "meltingK": 1095,
@@ -1821,6 +1884,7 @@
    9,
    2
   ],
+  "massNumber": null,
   "electronegativity": 1.2,
   "state": "solid",
   "meltingK": 1586,
@@ -1851,6 +1915,7 @@
    8,
    2
   ],
+  "massNumber": null,
   "electronegativity": null,
   "state": "solid",
   "meltingK": 1629,
@@ -1881,6 +1946,7 @@
    8,
    2
   ],
+  "massNumber": null,
   "electronegativity": 1.22,
   "state": "solid",
   "meltingK": 1685,
@@ -1911,6 +1977,7 @@
    8,
    2
   ],
+  "massNumber": null,
   "electronegativity": 1.23,
   "state": "solid",
   "meltingK": 1747,
@@ -1941,6 +2008,7 @@
    8,
    2
   ],
+  "massNumber": null,
   "electronegativity": 1.24,
   "state": "solid",
   "meltingK": 1802,
@@ -1971,6 +2039,7 @@
    8,
    2
   ],
+  "massNumber": null,
   "electronegativity": 1.25,
   "state": "solid",
   "meltingK": 1818,
@@ -2001,6 +2070,7 @@
    8,
    2
   ],
+  "massNumber": null,
   "electronegativity": null,
   "state": "solid",
   "meltingK": 1092,
@@ -2031,6 +2101,7 @@
    9,
    2
   ],
+  "massNumber": null,
   "electronegativity": 1.27,
   "state": "solid",
   "meltingK": 1936,
@@ -2061,6 +2132,7 @@
    10,
    2
   ],
+  "massNumber": null,
   "electronegativity": 1.3,
   "state": "solid",
   "meltingK": 2506,
@@ -2091,6 +2163,7 @@
    11,
    2
   ],
+  "massNumber": null,
   "electronegativity": 1.5,
   "state": "solid",
   "meltingK": 3290,
@@ -2121,6 +2194,7 @@
    12,
    2
   ],
+  "massNumber": null,
   "electronegativity": 2.36,
   "state": "solid",
   "meltingK": 3695,
@@ -2151,6 +2225,7 @@
    13,
    2
   ],
+  "massNumber": null,
   "electronegativity": 1.9,
   "state": "solid",
   "meltingK": 3459,
@@ -2181,6 +2256,7 @@
    14,
    2
   ],
+  "massNumber": null,
   "electronegativity": 2.2,
   "state": "solid",
   "meltingK": 3306,
@@ -2211,6 +2287,7 @@
    15,
    2
   ],
+  "massNumber": null,
   "electronegativity": 2.2,
   "state": "solid",
   "meltingK": 2719,
@@ -2241,6 +2318,7 @@
    17,
    1
   ],
+  "massNumber": null,
   "electronegativity": 2.28,
   "state": "solid",
   "meltingK": 2041.55,
@@ -2271,6 +2349,7 @@
    18,
    1
   ],
+  "massNumber": null,
   "electronegativity": 2.54,
   "state": "solid",
   "meltingK": 1337.33,
@@ -2301,6 +2380,7 @@
    18,
    2
   ],
+  "massNumber": null,
   "electronegativity": 2,
   "state": "liquid",
   "meltingK": 234.32,
@@ -2331,6 +2411,7 @@
    18,
    3
   ],
+  "massNumber": null,
   "electronegativity": 1.62,
   "state": "solid",
   "meltingK": 577,
@@ -2361,6 +2442,7 @@
    18,
    4
   ],
+  "massNumber": null,
   "electronegativity": 2.33,
   "state": "solid",
   "meltingK": 600.61,
@@ -2391,6 +2473,7 @@
    18,
    5
   ],
+  "massNumber": null,
   "electronegativity": 2.02,
   "state": "solid",
   "meltingK": 544.55,
@@ -2421,6 +2504,7 @@
    18,
    6
   ],
+  "massNumber": null,
   "electronegativity": 2,
   "state": "solid",
   "meltingK": 527,
@@ -2451,6 +2535,7 @@
    18,
    7
   ],
+  "massNumber": null,
   "electronegativity": 2.2,
   "state": "solid",
   "meltingK": 575,
@@ -2481,6 +2566,7 @@
    18,
    8
   ],
+  "massNumber": null,
   "electronegativity": null,
   "state": "gas",
   "meltingK": 202,
@@ -2512,6 +2598,7 @@
    8,
    1
   ],
+  "massNumber": null,
   "electronegativity": 0.7,
   "state": "solid",
   "meltingK": 300,
@@ -2543,6 +2630,7 @@
    8,
    2
   ],
+  "massNumber": null,
   "electronegativity": 0.9,
   "state": "solid",
   "meltingK": 973,
@@ -2574,6 +2662,7 @@
    9,
    2
   ],
+  "massNumber": null,
   "electronegativity": 1.1,
   "state": "solid",
   "meltingK": 1324,
@@ -2605,6 +2694,7 @@
    10,
    2
   ],
+  "massNumber": null,
   "electronegativity": 1.3,
   "state": "solid",
   "meltingK": 2023,
@@ -2636,6 +2726,7 @@
    9,
    2
   ],
+  "massNumber": null,
   "electronegativity": 1.5,
   "state": "solid",
   "meltingK": 1845,
@@ -2667,6 +2758,7 @@
    9,
    2
   ],
+  "massNumber": null,
   "electronegativity": 1.38,
   "state": "solid",
   "meltingK": 1408,
@@ -2698,6 +2790,7 @@
    9,
    2
   ],
+  "massNumber": null,
   "electronegativity": 1.36,
   "state": "solid",
   "meltingK": 917,
@@ -2729,6 +2822,7 @@
    8,
    2
   ],
+  "massNumber": null,
   "electronegativity": 1.28,
   "state": "solid",
   "meltingK": 913,
@@ -2760,6 +2854,7 @@
    8,
    2
   ],
+  "massNumber": null,
   "electronegativity": 1.3,
   "state": "solid",
   "meltingK": 1449,
@@ -2791,6 +2886,7 @@
    9,
    2
   ],
+  "massNumber": null,
   "electronegativity": 1.3,
   "state": "solid",
   "meltingK": 1618,
@@ -2822,6 +2918,7 @@
    8,
    2
   ],
+  "massNumber": null,
   "electronegativity": 1.3,
   "state": "solid",
   "meltingK": 1323,
@@ -2853,6 +2950,7 @@
    8,
    2
   ],
+  "massNumber": null,
   "electronegativity": 1.3,
   "state": "solid",
   "meltingK": 1173,
@@ -2884,6 +2982,7 @@
    8,
    2
   ],
+  "massNumber": null,
   "electronegativity": 1.3,
   "state": "solid",
   "meltingK": 1133,
@@ -2915,6 +3014,7 @@
    8,
    2
   ],
+  "massNumber": null,
   "electronegativity": 1.3,
   "state": "solid",
   "meltingK": 1800,
@@ -2946,6 +3046,7 @@
    8,
    2
   ],
+  "massNumber": null,
   "electronegativity": 1.3,
   "state": "solid",
   "meltingK": 1100,
@@ -2977,6 +3078,7 @@
    8,
    2
   ],
+  "massNumber": null,
   "electronegativity": 1.3,
   "state": "solid",
   "meltingK": 1100,
@@ -3008,6 +3110,7 @@
    9,
    2
   ],
+  "massNumber": null,
   "electronegativity": 1.3,
   "state": "solid",
   "meltingK": 1900,
@@ -3039,6 +3142,7 @@
    10,
    2
   ],
+  "massNumber": null,
   "electronegativity": null,
   "state": "solid",
   "meltingK": null,
@@ -3070,6 +3174,7 @@
    11,
    2
   ],
+  "massNumber": null,
   "electronegativity": null,
   "state": "solid",
   "meltingK": null,
@@ -3101,6 +3206,7 @@
    12,
    2
   ],
+  "massNumber": null,
   "electronegativity": null,
   "state": "solid",
   "meltingK": null,
@@ -3132,6 +3238,7 @@
    13,
    2
   ],
+  "massNumber": null,
   "electronegativity": null,
   "state": "solid",
   "meltingK": null,
@@ -3163,6 +3270,7 @@
    14,
    2
   ],
+  "massNumber": null,
   "electronegativity": null,
   "state": "solid",
   "meltingK": null,
@@ -3194,6 +3302,7 @@
    15,
    2
   ],
+  "massNumber": null,
   "electronegativity": null,
   "state": "solid",
   "meltingK": null,
@@ -3225,6 +3334,7 @@
    16,
    2
   ],
+  "massNumber": null,
   "electronegativity": null,
   "state": null,
   "meltingK": null,
@@ -3256,6 +3366,7 @@
    17,
    2
   ],
+  "massNumber": null,
   "electronegativity": null,
   "state": null,
   "meltingK": null,
@@ -3287,6 +3398,7 @@
    18,
    2
   ],
+  "massNumber": null,
   "electronegativity": null,
   "state": null,
   "meltingK": null,
@@ -3318,6 +3430,7 @@
    18,
    3
   ],
+  "massNumber": null,
   "electronegativity": null,
   "state": null,
   "meltingK": null,
@@ -3349,6 +3462,7 @@
    18,
    4
   ],
+  "massNumber": null,
   "electronegativity": null,
   "state": null,
   "meltingK": null,
@@ -3380,6 +3494,7 @@
    18,
    5
   ],
+  "massNumber": null,
   "electronegativity": null,
   "state": null,
   "meltingK": null,
@@ -3411,6 +3526,7 @@
    18,
    6
   ],
+  "massNumber": null,
   "electronegativity": null,
   "state": null,
   "meltingK": null,
@@ -3442,6 +3558,7 @@
    18,
    7
   ],
+  "massNumber": null,
   "electronegativity": null,
   "state": null,
   "meltingK": null,
@@ -3473,6 +3590,7 @@
    18,
    8
   ],
+  "massNumber": null,
   "electronegativity": null,
   "state": null,
   "meltingK": null,

@@ -37,6 +37,15 @@ describe('element data', () => {
     expect(bySymbol('Ca').shells).toEqual([2, 8, 8, 2]);
   });
 
+  it('has a most-abundant mass number for Z 1-20 that agrees with the rounded atomic weight', () => {
+    for (const e of elements.filter((x) => x.z <= 20)) {
+      expect(e.massNumber, e.symbol).toBe(Math.round(Number(e.atomicWeight)));
+      expect(e.massNumber! - e.z, e.symbol).toBeGreaterThanOrEqual(0);
+    }
+    expect(bySymbol('Cl').massNumber).toBe(35);
+    expect(bySymbol('Sc').massNumber).toBeNull();
+  });
+
   it('marks noble gases as group 18', () => {
     for (const e of elements.filter((x) => x.category === 'noble-gas')) expect(e.group).toBe(18);
   });

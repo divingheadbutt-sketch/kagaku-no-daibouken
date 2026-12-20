@@ -1,0 +1,7 @@
+{
+  "_source": "IUPAC Commission on Isotopic Abundances and Atomic Weights (CIAAW), isotopic compositions of the elements. 天然でいちばん多い同位体の質量数（原子番号1〜20）。tests/elements.test.ts で原子量の四捨五入と照合する",
+  "mostAbundantMass": {
+    "1": 1, "2": 4, "3": 7, "4": 9, "5": 11, "6": 12, "7": 14, "8": 16, "9": 19, "10": 20,
+    "11": 23, "12": 24, "13": 27, "14": 28, "15": 31, "16": 32, "17": 35, "18": 40, "19": 39, "20": 40
+  }
+}
