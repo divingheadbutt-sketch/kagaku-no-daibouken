@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "npm run data && tsc --noEmit && vite build",
     "preview": "vite preview",
-    "data": "node scripts/build-elements.mjs",
+    "data": "node scripts/build-elements.mjs && node scripts/build-molecules.mjs",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
@@ -15,11 +15,13 @@
     "@fontsource/biz-udpgothic": "^5.0.0",
     "@fontsource/dela-gothic-one": "^5.0.0",
     "@fontsource/lexend": "^5.0.0",
-    "preact": "^10.24.0"
+    "preact": "^10.24.0",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1",
     "@preact/preset-vite": "^2.9.0",
+    "@types/three": "^0.187.0",
     "typescript": "^5.6.0",
     "vite": "^6.0.0",
     "vitest": "^3.2.7"

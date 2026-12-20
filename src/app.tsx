@@ -2,6 +2,8 @@ import { useEffect, useState } from 'preact/hooks';
 import { Ruby } from './components/Ruby';
 import { PeriodicTable } from './screens/PeriodicTable';
 import { AtomScreen } from './screens/AtomScreen';
+import { LabScreen } from './screens/LabScreen';
+import { DexScreen } from './screens/DexScreen';
 import { Placeholder } from './screens/Placeholder';
 
 type ScreenId = 'table' | 'atom' | 'lab' | 'dex' | 'quest';
@@ -9,21 +11,21 @@ type ScreenId = 'table' | 'atom' | 'lab' | 'dex' | 'quest';
 const SCREENS: { id: ScreenId; label: string; ready: boolean }[] = [
   { id: 'table', label: '{周期表|しゅうきひょう}', ready: true },
   { id: 'atom', label: '{原子|げんし}のしくみ', ready: true },
-  { id: 'lab', label: '{組|く}み{立|た}てラボ', ready: false },
-  { id: 'dex', label: '{分子|ぶんし}ずかん', ready: false },
+  { id: 'lab', label: '{組|く}み{立|た}てラボ', ready: true },
+  { id: 'dex', label: '{分子|ぶんし}ずかん', ready: true },
   { id: 'quest', label: 'クエスト', ready: false },
 ];
 
 interface Route {
   screen: ScreenId;
-  param: number | null;
+  param: string | null;
 }
 
 /** #/table, #/atom/8 ... */
 const fromHash = (): Route => {
   const [id, param] = location.hash.replace(/^#\/?/, '').split('/');
   const screen = SCREENS.some((s) => s.id === id) ? (id as ScreenId) : 'table';
-  return { screen, param: param ? Number(param) : null };
+  return { screen, param: param ? decodeURIComponent(param) : null };
 };
 
 export function App() {
@@ -41,10 +43,16 @@ export function App() {
   return (
     <div class="shell">
       <main class="screen">
+        {/* the lab stays mounted so a half-built molecule survives a trip to the dex */}
+        <div class="keep-alive" hidden={screen !== 'lab'}>
+          <LabScreen />
+        </div>
         {screen === 'table' ? (
           <PeriodicTable />
         ) : screen === 'atom' ? (
-          <AtomScreen z={route.param ?? 8} />
+          <AtomScreen z={Number(route.param ?? 8)} />
+        ) : screen === 'lab' ? null : screen === 'dex' ? (
+          <DexScreen openId={route.param} />
         ) : (
           <Placeholder title={current.label} />
         )}

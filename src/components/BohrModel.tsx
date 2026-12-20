@@ -22,7 +22,7 @@ export function BohrModel({ element: e }: { element: Element }) {
     <svg class="bohr" viewBox="-215 -215 430 430" role="img" aria-label={`${e.nameJa}の原子のつくり`}>
       {e.shells.map((_, i) => (
         <g key={`s${i}`}>
-          <circle r={radius(i)} class={i === outerIndex ? 'shell shell-outer' : 'shell'} />
+          <circle r={radius(i)} class={i === outerIndex ? 'orbit-ring orbit-ring-outer' : 'orbit-ring'} />
           <text class="shell-name" x={radius(i) * 0.71 + 6} y={-radius(i) * 0.71 - 6}>
             {SHELL_NAMES[i]}
           </text>

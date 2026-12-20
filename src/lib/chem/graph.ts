@@ -93,28 +93,44 @@ function toGraph(m: Molecule): Graph {
   return { ids: m.atoms.map((a) => a.id), label: new Map(m.atoms.map((a) => [a.id, a.symbol])), nbr };
 }
 
-/** Weisfeiler–Lehman colour refinement: atoms that could map onto each other share a colour. */
-function refine(g: Graph, rounds: number): Map<number, string> {
-  let color = new Map(g.ids.map((id) => [id, g.label.get(id)!]));
-  for (let r = 0; r < rounds; r++) {
-    const next = new Map<number, string>();
-    for (const id of g.ids) {
-      const around = [...g.nbr.get(id)!].map(([n, o]) => `${o}${color.get(n)}`).sort();
-      next.set(id, `${color.get(id)}(${around.join(',')})`);
+/**
+ * Weisfeiler–Lehman colour refinement on two graphs at once: atoms that could map onto each
+ * other end up with the same colour. Colours are renumbered every round through a shared
+ * palette so labels stay short (nesting them would grow exponentially on big molecules).
+ */
+function refinePair(gx: Graph, gy: Graph): [Map<number, number>, Map<number, number>] {
+  const palette = new Map<string, number>();
+  const id = (key: string) => {
+    let c = palette.get(key);
+    if (c === undefined) palette.set(key, (c = palette.size));
+    return c;
+  };
+  let cx = new Map(gx.ids.map((a) => [a, id(gx.label.get(a)!)]));
+  let cy = new Map(gy.ids.map((a) => [a, id(gy.label.get(a)!)]));
+  const step = (g: Graph, c: Map<number, number>) => {
+    const next = new Map<number, number>();
+    for (const a of g.ids) {
+      const around = [...g.nbr.get(a)!].map(([n, o]) => `${o}:${c.get(n)}`).sort();
+      next.set(a, id(`${c.get(a)}(${around.join(',')})`));
     }
-    color = next;
+    return next;
+  };
+  const classes = (c: Map<number, number>) => new Set(c.values()).size;
+  for (let r = 0; r < gx.ids.length; r++) {
+    const before = classes(cx) + classes(cy);
+    cx = step(gx, cx);
+    cy = step(gy, cy);
+    if (classes(cx) + classes(cy) === before) break; // stable
   }
-  return color;
+  return [cx, cy];
 }
 
 export function sameMolecule(x: Molecule, y: Molecule): boolean {
   if (x.atoms.length !== y.atoms.length || x.bonds.length !== y.bonds.length) return false;
   const gx = toGraph(x);
   const gy = toGraph(y);
-  const rounds = x.atoms.length;
-  const cx = refine(gx, rounds);
-  const cy = refine(gy, rounds);
-  const hist = (c: Map<number, string>) => [...c.values()].sort().join('|');
+  const [cx, cy] = refinePair(gx, gy);
+  const hist = (c: Map<number, number>) => [...c.values()].sort((a, b) => a - b).join(',');
   if (hist(cx) !== hist(cy)) return false;
 
   // Colour refinement can miss some cases; confirm with a backtracking match restricted by colour.

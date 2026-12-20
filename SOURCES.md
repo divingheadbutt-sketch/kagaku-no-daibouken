@@ -16,7 +16,14 @@
 
 `data-src/element-texts.json`、`data-src/molecule-texts.json`。Claude Code が書いた文章で、`status: draft` は村田さんの確認待ち。確認がすむと `reviewed` にする。
 
-## これから追加する出典（ステップ5）
+## 分子（`src/data/molecules.json`）
 
-- 分子の3D座標・性質: PubChem Compound
-- 結合角: NIST Computational Chemistry Comparison and Benchmark Database (CCCBDB)
+| 項目 | 出典 | 元データ |
+|---|---|---|
+| 原子・結合・3D座標・形式電荷 | PubChem Compound（各分子の CID、`data-src/molecule-list.json` に記載）の SDF。3D がない分子（H₂・F₂・NO₂）は 2D の SDF を使い、図鑑の3D表示は形のルールで並べ直す | `data-src/pubchem-sdf/*.sdf`（`scripts/fetch-molecules.mjs` で取得、2026-12-20） |
+| 結合角 | 実験で測った代表値（教科書・NIST CCCBDB の実験値）を `molecule-list.json` に記載。PubChem の3D座標から測った値と 3° 以内で一致することをテストで確かめる（O₃・SO₂ は PubChem の座標が計算値のため 7° まで） | `data-src/molecule-list.json` |
+| 組み立てられない理由（CO・O₃ など） | 配位結合・形式電荷・手の数を超える結合・電子が1個あまる分子を、上の SDF の電荷と結合から判定してテストで確かめる | — |
+
+PubChem: <https://pubchem.ncbi.nlm.nih.gov/> ／ NIST CCCBDB: <https://cccbdb.nist.gov/>
+
+ラボで作った図鑑にない分子の3D形は、PubChem の座標ではなく電子対反発の考え方（VSEPR）で並べた目安（`src/lib/chem/embed.ts`）。画面にも「おおよその目安」と出す。
