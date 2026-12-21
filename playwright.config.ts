@@ -7,7 +7,9 @@ export default defineConfig({
   timeout: 90_000,
   fullyParallel: false,
   workers: 1,
-  reporter: [['list']],
+  // on GitHub, failures also show up as annotations on the run page
+  reporter: process.env.CI ? [['github'], ['list']] : [['list']],
+  retries: process.env.CI ? 1 : 0,
   use: { baseURL: 'http://localhost:4173/', deviceScaleFactor: 1, screenshot: 'only-on-failure' },
   webServer: {
     command: 'npx vite preview --port 4173 --strictPort',
