@@ -27,6 +27,9 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+      # 要件書 §10 の完成チェックを、マウスとタッチの両方でブラウザで通す。1つでも落ちたら公開しない
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

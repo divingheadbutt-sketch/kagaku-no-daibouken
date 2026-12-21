@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'preact/hooks';
 import { badgesCompletedBy, newlyDone, type Badge, type Quest } from '../lib/quests';
 import { completeQuests, getSave, useSave } from '../lib/store';
+import { play } from '../lib/sound';
 import { BadgeMedal } from './BadgeMedal';
 import { Ruby } from './Ruby';
 
@@ -24,8 +25,13 @@ export function QuestToast() {
 
   useEffect(() => {
     if (!note) return;
+    // after the lab's own "found" chime, so the two do not pile up
+    const chime = setTimeout(() => play(note.badges.length ? 'badge' : 'quest'), 450);
     const t = setTimeout(() => setNote(null), note.badges.length ? 8000 : 5000);
-    return () => clearTimeout(t);
+    return () => {
+      clearTimeout(chime);
+      clearTimeout(t);
+    };
   }, [note?.key]);
 
   if (!note) return null;

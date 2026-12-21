@@ -11,7 +11,7 @@ import {
   type Molecule,
 } from '../src/lib/chem/molecule';
 import { analyze, hillFormula, sameMolecule } from '../src/lib/chem/graph';
-import { refusalMessage, statusMessage } from '../src/lib/chem/messages';
+import { hon, refusalMessage, statusMessage } from '../src/lib/chem/messages';
 import { parseRuby } from '../src/lib/ruby';
 import raw from '../src/data/elements.json';
 import type { Element } from '../src/data/types';
@@ -189,6 +189,21 @@ describe('board status', () => {
     expect(a.complete).toBe(false);
     expect(a.totalFree).toBe(1);
     expect(statusMessage(a)?.text).toContain('{水素|すいそ}があと1つ{要|い}るね');
+  });
+
+  it('says to join the atoms, not to add hydrogen, while atoms are still apart', () => {
+    const apart = build(['O', 'H', 'H'], []);
+    const t = statusMessage(analyze(apart))!.text;
+    expect(t).toContain('つながっていない');
+    expect(t).not.toContain('{水素|すいそ}があと');
+    const half = build(['O', 'H', 'H'], [[0, 1]]);
+    expect(statusMessage(analyze(half))!.text).toContain('ばらばらのかたまりが2つ');
+  });
+
+  it('reads the 本 counter the way it is said (1ぽん, 3ぼん, 4ほん)', () => {
+    expect(hon(1)).toBe('1{本|ぽん}');
+    expect(hon(3)).toBe('3{本|ぼん}');
+    expect(hon(4)).toBe('4{本|ほん}');
   });
 
   it('points at the bond to tap when both ends still have free hands (O-C-O on the way to CO2)', () => {

@@ -10,6 +10,7 @@ export interface OpenAtom {
 
 export interface Analysis {
   atomCount: number;
+  bondCount: number;
   /** Number of separate pieces on the board. */
   pieces: number;
   /** Atoms that still have free hands. */
@@ -55,6 +56,7 @@ export function analyze(m: Molecule): Analysis {
     m.atoms.length > 1 ? m.atoms.filter((a) => labAtom(a.symbol).kind !== 'covalent').map((a) => a.symbol) : [];
   return {
     atomCount: m.atoms.length,
+    bondCount: m.bonds.length,
     pieces: p,
     open,
     totalFree: open.reduce((s, a) => s + a.free, 0),

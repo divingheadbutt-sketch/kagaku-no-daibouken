@@ -88,7 +88,7 @@ export function ElementSheet({ element: e, onClose, onStep }: Props) {
             </dt>
             <dd>{e.state ? <Ruby text={STATE_LABEL[e.state]} /> : <Ruby text="わかっていない" />}</dd>
           </div>
-          <div>
+          <div class="fact-wide">
             <dt>
               <Ruby text="{発見|はっけん}" />
             </dt>

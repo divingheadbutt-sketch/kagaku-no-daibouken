@@ -68,4 +68,23 @@ describe('element data', () => {
       }
     }
   });
+
+  it('has a two-layer text for all 118 elements', () => {
+    const missing = elements.filter((e) => !e.text || !e.text.use || !e.text.easy || !e.text.deep);
+    expect(missing.map((e) => e.symbol)).toEqual([]);
+  });
+
+  it('gives every kanji a hiragana reading', () => {
+    const bad: string[] = [];
+    for (const e of elements) {
+      const t = e.text!;
+      for (const s of [t.use, t.easy, t.deep, t.hazard ?? '']) {
+        for (const p of parseRuby(s)) {
+          if (typeof p === 'string' && /[\u4e00-\u9fff々]/.test(p)) bad.push(`${e.symbol}: ${p}`);
+          if (typeof p !== 'string' && !/^[ぁ-ゖー]+$/.test(p.ruby)) bad.push(`${e.symbol}: ${p.base}|${p.ruby}`);
+        }
+      }
+    }
+    expect(bad).toEqual([]);
+  });
 });

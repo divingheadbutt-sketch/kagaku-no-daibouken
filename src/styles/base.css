@@ -77,7 +77,7 @@ rt {
 
 .tabbar {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(5, 1fr) auto;
   min-height: var(--tabbar-h);
   padding-bottom: env(safe-area-inset-bottom);
   background: var(--ink);
@@ -451,6 +451,10 @@ rt {
   justify-content: space-between;
   gap: 8px;
   border-bottom: 1px dashed #b5c3cc;
+}
+
+.facts .fact-wide {
+  grid-column: 1 / -1;
 }
 
 .facts dt {
@@ -1567,5 +1571,232 @@ button.btn {
   from {
     transform: translateY(-24px);
     opacity: 0;
+  }
+}
+
+/* ---------- tab bar tools: sound + sources ---------- */
+
+.tab-tools {
+  display: flex;
+  align-items: stretch;
+  border-left: 1px solid #34414f;
+}
+
+.tabtool {
+  display: grid;
+  place-items: center;
+  min-width: 64px;
+  padding: 0 12px;
+  border: 0;
+  border-top: 4px solid transparent;
+  background: none;
+  color: #b8c4cf;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.tabtool[aria-current='page'] {
+  color: #fff;
+  border-top-color: var(--peg);
+}
+
+.sound-tool[aria-pressed='false'] {
+  color: #6f7e8d;
+}
+
+/* ---------- 出典と記録 ---------- */
+
+.about-screen {
+  max-width: 980px;
+  margin: 0 auto;
+  display: grid;
+  gap: 18px;
+  padding-bottom: 24px;
+}
+
+.about-head {
+  display: grid;
+  gap: 6px;
+}
+
+.about-lead {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 2;
+  color: var(--ink-soft);
+}
+
+.about-h {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.15rem;
+}
+
+.about-sources,
+.about-card {
+  background: var(--tray);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  box-shadow: 0 1px 0 var(--bench-deep), 0 6px 18px -12px rgba(27, 37, 49, 0.35);
+}
+
+.source-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.source-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 6px 24px;
+  padding: 14px 0;
+  border-top: 1px solid var(--bench-deep);
+  line-height: 1.9;
+}
+
+.source-row:first-child {
+  border-top: 0;
+  padding-top: 4px;
+}
+
+.source-what {
+  margin: 0;
+  font-weight: 700;
+}
+
+.source-from p {
+  margin: 0;
+}
+
+.source-url {
+  display: inline-block;
+  font-family: var(--font-sym);
+  font-size: 0.88rem;
+  color: #1d5f8a;
+  word-break: break-all;
+}
+
+.source-note,
+.about-small {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.about-small {
+  margin: 10px 0 0;
+  line-height: 1.9;
+}
+
+.about-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.about-card p {
+  margin: 0;
+  line-height: 1.95;
+}
+
+.sound-switch {
+  margin-top: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 6px 18px 6px 8px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--tray);
+  font-weight: 700;
+}
+
+.sound-knob {
+  position: relative;
+  width: 52px;
+  height: 30px;
+  border-radius: 999px;
+  background: var(--bench-deep);
+  transition: background 0.15s;
+}
+
+.sound-knob::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--ink);
+  transition: transform 0.15s;
+}
+
+.sound-switch[aria-checked='true'] .sound-knob {
+  background: var(--peg);
+}
+
+.sound-switch[aria-checked='true'] .sound-knob::after {
+  transform: translateX(22px);
+}
+
+@media (max-width: 760px) {
+  .source-row,
+  .about-cols {
+    grid-template-columns: 1fr;
+  }
+
+  .tabtool {
+    min-width: 48px;
+    padding: 0 8px;
+  }
+}
+
+.viewer-loading {
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  text-align: center;
+  color: var(--ink-soft);
+  font-weight: 700;
+}
+
+/* phones (not the main device): one column of atoms so the board gets the width */
+@media (max-width: 560px) {
+  .lab-screen {
+    grid-template-columns: 70px 1fr;
+    gap: 8px;
+  }
+  .palette {
+    padding: 6px 2px;
+  }
+  .palette-items {
+    grid-template-columns: 1fr;
+  }
+  .palette-label {
+    font-size: 0.7rem;
+    text-align: center;
+  }
+  .bench-tools {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .bench-tools .screen-title {
+    font-size: 1.2rem;
+    width: 100%;
+  }
+  .tool-buttons .tool {
+    font-size: 0.8rem;
+    padding: 6px 10px;
+  }
+}
+
+/* iPad portrait and narrower: badge names need more room than a fifth of the width */
+@media (max-width: 900px) {
+  .badge-shelf {
+    grid-template-columns: repeat(3, 1fr);
   }
 }

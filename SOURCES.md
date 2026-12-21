@@ -8,9 +8,12 @@
 |---|---|---|
 | 原子番号・元素記号・英語名・原子量・電子配置・電気陰性度・常温での状態・融点・沸点・発見年・CPK色・分類 | PubChem Periodic Table (NCBI), <https://pubchem.ncbi.nlm.nih.gov/rest/pug/periodictable/JSON>（2026-12-20取得） | `data-src/pubchem-periodictable.json` |
 | 日本語の元素名と読み | 日本化学会 命名法専門委員会の元素名表記（113〜118はIUPAC 2016年確定名の日本語表記） | `data-src/ja-names.json` |
+| 中性子の数（1〜20番、原子のしくみ画面） | IUPAC 同位体存在度・原子量委員会（CIAAW）の同位体組成。天然でいちばん多い同位体の質量数 | `data-src/isotopes.json` |
 | 族・周期・電子殻ごとの電子数 | 上記の原子番号と電子配置から計算（`scripts/build-elements.mjs`）。電子殻の数は電子配置の主量子数ごとの合計 | — |
 
 分類（アルカリ金属・半金属など）は PubChem の GroupBlock をそのまま使う。ポロニウムを「半金属」とするなど、教科書と分け方が違う元素がある。
+
+アプリの中の「出典と記録」画面（`#/about`、`src/data/sources.ts`）にも同じ内容を載せている。
 
 ## 説明文（二層説明）
 

@@ -58,25 +58,29 @@ export function refusalMessage(r: Refusal): Message {
       const free = r.valence - r.used;
       const text =
         free === 0
-          ? `${elName(r.symbol)}の{手|て}は${r.valence}{本|ほん}。もう{全部|ぜんぶ}つながっているよ。`
-          : `${elName(r.symbol)}の{手|て}はあと${free}{本|ほん}だけ。そんなにたくさんはつなげないよ。`;
+          ? `${elName(r.symbol)}の{手|て}は${hon(r.valence)}。もう{全部|ぜんぶ}つながっているよ。`
+          : `${elName(r.symbol)}の{手|て}はあと${hon(free)}だけ。そんなにたくさんはつなげないよ。`;
       const why =
         r.symbol === 'H'
-          ? '{水素|すいそ}の{電子|でんし}は1{個|こ}で、K{殻|かく}（{定員|ていいん}2{個|こ}）まであと1{個|こ}。だから{電子|でんし}を1{個|こ}だけ{出|だ}し{合|あ}って、{手|て}は1{本|ほん}。'
-          : `${elName(r.symbol)}のいちばん{外側|そとがわ}の${o.shell}{殻|かく}には{電子|でんし}が${o.count}{個|こ}。{満員|まんいん}の8{個|こ}まであと${8 - o.count}{個|こ}だから、{手|て}は${r.valence}{本|ほん}。`;
+          ? '{水素|すいそ}の{電子|でんし}は1{個|こ}で、K{殻|かく}（{定員|ていいん}2{個|こ}）まであと1{個|こ}。だから{電子|でんし}を1{個|こ}だけ{出|だ}し{合|あ}って、{手|て}は1{本|ぽん}。'
+          : `${elName(r.symbol)}のいちばん{外側|そとがわ}の${o.shell}{殻|かく}には{電子|でんし}が${o.count}{個|こ}。{満員|まんいん}の8{個|こ}まであと${8 - o.count}{個|こ}だから、{手|て}は${hon(r.valence)}。`;
       return { text, why };
     }
 
     case 'expanded':
       return {
-        text: `${elName(r.symbol)}の{手|て}は、ふつうは${r.valence}{本|ほん}。`,
-        why: `じつは${elName(r.symbol)}は、{手|て}を{増|ふ}やしてもっとたくさんつながることもある{元素|げんそ}。どうしてそうなれるのかは、{高校|こうこう}で{習|なら}うよ。ここではふつうの${r.valence}{本|ほん}で{組|く}み{立|た}ててみよう。`,
+        text: `${elName(r.symbol)}の{手|て}は、ふつうは${hon(r.valence)}。`,
+        why: `じつは${elName(r.symbol)}は、{手|て}を{増|ふ}やしてもっとたくさんつながることもある{元素|げんそ}。どうしてそうなれるのかは、{高校|こうこう}で{習|なら}うよ。ここではふつうの${hon(r.valence)}で{組|く}み{立|た}ててみよう。`,
       };
 
   }
 }
 
 /** What the board needs next, or null when it is complete or empty. */
+/** 「本」 read the way it is said after a number: 1ぽん, 3ぼん, 4ほん ... */
+export const hon = (n: number) =>
+  `${n}{本|${[1, 6, 8, 10].includes(n) ? 'ぽん' : n === 3 ? 'ぼん' : 'ほん'}}`;
+
 export function statusMessage(a: Analysis): Message | null {
   if (a.atomCount === 0 || a.complete) return null;
   if (a.loners.length > 0) {
@@ -85,12 +89,22 @@ export function statusMessage(a: Analysis): Message | null {
       why: null,
     };
   }
+  // separate pieces first: "add 4 more hydrogens" is wrong advice when the atoms just are not joined yet
+  if (a.pieces > 1) {
+    return {
+      text:
+        a.bondCount === 0
+          ? 'まだどの{原子|げんし}もつながっていないね。{原子|げんし}を{別|べつ}の{原子|げんし}に{近|ちか}づけると、{手|て}がつながるよ。'
+          : `ばらばらのかたまりが${a.pieces}つあるよ。{原子|げんし}を{近|ちか}づけて、1つにつなげてみよう。`,
+      why: null,
+    };
+  }
   if (a.totalFree > 0) {
     const first = a.open[0];
     const hands =
       a.open.length === 1
-        ? `${elName(first.symbol)}の{手|て}があと${first.free}{本|ほん}あいているね。`
-        : `あいている{手|て}が、あわせて${a.totalFree}{本|ほん}あるね。`;
+        ? `${elName(first.symbol)}の{手|て}があと${hon(first.free)}あいているね。`
+        : `あいている{手|て}が、あわせて${hon(a.totalFree)}あるね。`;
     if (a.upgradable.length > 0) {
       const next = a.upgradable[0].order === 1 ? '{二重結合|にじゅうけつごう}' : '{三重結合|さんじゅうけつごう}';
       return {
@@ -100,9 +114,6 @@ export function statusMessage(a: Analysis): Message | null {
       };
     }
     return { text: `${hands}たとえば{水素|すいそ}があと${a.totalFree}つ{要|い}るね。`, why: null };
-  }
-  if (a.pieces > 1) {
-    return { text: `ばらばらのかたまりが${a.pieces}つあるよ。1つにつなげてみよう。`, why: null };
   }
   return null;
 }

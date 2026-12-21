@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import raw from '../data/elements.json';
 import type { Element } from '../data/types';
 import { KitBall } from '../components/KitBall';
-import { MoleculeViewer } from '../components/MoleculeViewer';
+import { LazyViewer } from '../components/LazyViewer';
 import { Ruby } from '../components/Ruby';
 import { kitColor, inkOn } from '../lib/chem/colors';
 import { findInDex, prettyFormula } from '../lib/chem/dex';
@@ -23,6 +23,7 @@ import {
   type Molecule,
 } from '../lib/chem/molecule';
 import { discover, getSave, markSeen, saveCustom, useSave } from '../lib/store';
+import { play } from '../lib/sound';
 
 const elements = raw as Element[];
 const el = (s: string) => elements.find((e) => e.symbol === s)!;
@@ -100,6 +101,7 @@ export function LabScreen() {
   const [justFound, setJustFound] = useState<string | null>(null);
   const svg = useRef<SVGSVGElement>(null);
   const drag = useRef<Drag | null>(null);
+  const bondPress = useRef<{ key: string; x: number; y: number } | null>(null);
   // the latest state for window-level pointer handlers
   const live = useRef({ mol, pos });
   live.current = { mol, pos };
@@ -113,7 +115,10 @@ export function LabScreen() {
   );
 
   useEffect(() => {
-    if (match && discover(match.id)) setJustFound(match.id);
+    if (match && discover(match.id)) {
+      setJustFound(match.id);
+      play('found');
+    }
   }, [match?.id]);
 
   const toBoard = (clientX: number, clientY: number) => {
@@ -152,6 +157,7 @@ export function LabScreen() {
     setPos(p);
     changed(molecule);
     say(null);
+    play('place');
     return id;
   };
 
@@ -216,10 +222,12 @@ export function LabScreen() {
         m = setBond(m, d.id, near, 1);
         p = { ...p, [d.id]: openSpotAround(p, d.id, c, angle, BOND) };
         say(null);
+        play('snap');
       } else {
         p = { ...p, [d.id]: openSpotAround(p, d.id, c, angle, BOND + 50) };
         markSeen('refusals', v.refusal.kind);
         say(refusalMessage(v.refusal));
+        play('refuse');
       }
     }
     const clamp = (q: { x: number; y: number }) => ({
@@ -292,9 +300,11 @@ export function LabScreen() {
     if ('order' in r) {
       changed(setBond(mol, a, b, r.order));
       say(null);
+      play('order', r.order);
     } else {
       markSeen('refusals', r.refusal.kind);
       say(refusalMessage(r.refusal));
+      play('refuse');
     }
   };
 
@@ -393,7 +403,17 @@ export function LabScreen() {
             const ny = (q.x - p.x) / len;
             const offs = b.order === 1 ? [0] : b.order === 2 ? [-6, 6] : [-10, 0, 10];
             return (
-              <g key={`${b.a}-${b.b}`} class="bond" onClick={() => onBondTap(b.a, b.b)}>
+              <g
+                key={`${b.a}-${b.b}`}
+                class="bond"
+                // judged from pointer down/up, not click: a quick second tap can be eaten as a double-tap
+                onPointerDown={(e) => (bondPress.current = { key: `${b.a}-${b.b}`, x: e.clientX, y: e.clientY })}
+                onPointerUp={(e) => {
+                  const t = bondPress.current;
+                  bondPress.current = null;
+                  if (t?.key === `${b.a}-${b.b}` && Math.hypot(e.clientX - t.x, e.clientY - t.y) < 14) onBondTap(b.a, b.b);
+                }}
+              >
                 <line x1={p.x} y1={p.y} x2={q.x} y2={q.y} class="bond-hit" />
                 {upgradable.has(`${b.a}-${b.b}`) && (
                   <line x1={p.x} y1={p.y} x2={q.x} y2={q.y} class="bond-glow" />
@@ -566,7 +586,7 @@ export function LabScreen() {
                 ×
               </button>
             </div>
-            <MoleculeViewer atoms={viewerAtoms.atoms} bonds={viewerAtoms.bonds} label={match?.id ?? 'molecule'} />
+            <LazyViewer atoms={viewerAtoms.atoms} bonds={viewerAtoms.bonds} label={match?.id ?? 'molecule'} />
             <p class="viewer-note">
               {match?.shape ? (
                 <Ruby

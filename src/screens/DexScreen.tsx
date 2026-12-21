@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { MoleculeThumb } from '../components/MoleculeThumb';
-import { MoleculeViewer } from '../components/MoleculeViewer';
+import { LazyViewer } from '../components/LazyViewer';
 import { Ruby } from '../components/Ruby';
 import { dex, NOT_BUILDABLE_TEXT, prettyFormula, type DexMolecule } from '../lib/chem/dex';
 import { embed3d } from '../lib/chem/embed';
@@ -114,7 +114,7 @@ function DexDetail({ m, found }: { m: DexMolecule; found: boolean }) {
               <Ruby text={m.name} />
               <span class="detail-formula">{prettyFormula(m.formula)}</span>
             </h2>
-            <MoleculeViewer atoms={m.atoms} bonds={m.bonds} label={m.id} />
+            <LazyViewer atoms={m.atoms} bonds={m.bonds} label={m.id} />
             {(m.shape || m.angle) && (
               <p class="shape-line">
                 {m.shape && <Ruby text={m.shape} />}
