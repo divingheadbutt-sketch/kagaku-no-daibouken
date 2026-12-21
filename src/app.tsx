@@ -39,6 +39,8 @@ export function App() {
   useEffect(() => {
     const onHash = () => setRoute(fromHash());
     addEventListener('hashchange', onHash);
+    // the hash may have changed between the first render and this effect (effects run after paint)
+    onHash();
     return () => removeEventListener('hashchange', onHash);
   }, []);
 
